@@ -2,6 +2,7 @@ package com.ddg.QuizApp.controller;
 
 import com.ddg.QuizApp.model.QuestionWrapper;
 import com.ddg.QuizApp.model.Quiz;
+import com.ddg.QuizApp.model.QuizResponse;
 import com.ddg.QuizApp.service.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -30,5 +31,10 @@ public class QuizController {
     @GetMapping("/get/{id}")
     public ResponseEntity<List<QuestionWrapper>> getQuestionsFromQuiz(@PathVariable int id) {
         return quizService.getQuestionsFromQuiz(id);
+    }
+
+    @PostMapping("/submit/{id}")
+    public ResponseEntity<Integer> submitQuiz(@PathVariable int id, @RequestBody List<QuizResponse> responses) {
+        return quizService.calculateScore(id, responses);
     }
 }

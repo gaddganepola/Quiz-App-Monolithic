@@ -3,6 +3,7 @@ package com.ddg.QuizApp.service;
 import com.ddg.QuizApp.model.Question;
 import com.ddg.QuizApp.model.QuestionWrapper;
 import com.ddg.QuizApp.model.Quiz;
+import com.ddg.QuizApp.model.QuizResponse;
 import com.ddg.QuizApp.repo.QuestionRepo;
 import com.ddg.QuizApp.repo.QuizRepo;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -66,6 +67,25 @@ public class QuizService {
             return new ResponseEntity<>(questionsForUser, HttpStatus.OK);
         } catch (Exception e) {
             return new ResponseEntity<>(new ArrayList<>(), HttpStatus.BAD_REQUEST);
+        }
+    }
+
+    public ResponseEntity<Integer> calculateScore(int id, List<QuizResponse> responses) {
+        try {
+            int score = 0;
+            Optional<Quiz> quiz = quizRepo.findById(id);
+            if (quiz.isEmpty()) {
+                throw new RuntimeException("Quiz not found");
+            }
+            List<Question> questionsFromDB = quiz.get().getQuestions();
+            for (int i = 0; i < responses.size(); i++) {
+                if (responses.get(i).getUserAnswer().equals(questionsFromDB.get(i).getRightAnswer())) {
+                    score++;
+                }
+            }
+            return new ResponseEntity<>(score, HttpStatus.OK);
+        } catch (Exception e) {
+            return new ResponseEntity<>(0, HttpStatus.BAD_REQUEST);
         }
     }
 }
