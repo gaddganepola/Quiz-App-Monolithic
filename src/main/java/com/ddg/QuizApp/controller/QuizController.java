@@ -1,12 +1,13 @@
 package com.ddg.QuizApp.controller;
 
+import com.ddg.QuizApp.model.QuestionWrapper;
+import com.ddg.QuizApp.model.Quiz;
 import com.ddg.QuizApp.service.QuizService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/quiz")
@@ -19,5 +20,15 @@ public class QuizController {
     public ResponseEntity<String> addQuiz(@RequestParam String category, @RequestParam int noOfQuestions, @RequestParam String title) {
 
         return quizService.addQuiz(category, noOfQuestions, title);
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<Quiz> getQuiz(@PathVariable int id) {
+        return quizService.getQuiz(id);
+    }
+
+    @GetMapping("/get/{id}")
+    public ResponseEntity<List<QuestionWrapper>> getQuestionsFromQuiz(@PathVariable int id) {
+        return quizService.getQuestionsFromQuiz(id);
     }
 }
